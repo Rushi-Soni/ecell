@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurboTalk AI v1.2.6 - Accessible High-Performance AI for India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #2c3e50;
+            color: #ecf0f1;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: #34495e;
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 50px;
+            background: linear-gradient(135deg, #4fc3f7 0%, #7e57c2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+	    transform: scale(1.67)
+        }
+
+        .logo-icon::before {
+            content: '💬';
+            font-size: 1.5rem;
+            position: absolute;
+        }
+
+        .logo-icon i {
+            color: #2c3e50;
+            font-size: 1.3rem;
+        }
+
+        .version {
+            font-size: 0.9rem;
+            color: #4fc3f7;
+            margin-left: 10px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #4fc3f7;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            padding: 5rem 0;
+            text-align: center;
+            border-bottom: 2px solid #4fc3f7;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #4fc3f7;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: #34495e;
+            margin: 2rem auto;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(79, 195, 247, 0.2);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #4fc3f7;
+        }
+
+        .section-header i {
+            font-size: 2rem;
+            color: #4fc3f7;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #4fc3f7 0%, #7e57c2 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 20px rgba(79, 195, 247, 0.3);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: #2c3e50;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #4fc3f7;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(79, 195, 247, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(79, 195, 247, 0.3);
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: #4fc3f7;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .feature-card p {
+            color: #b0bec5;
+            font-size: 0.95rem;
+        }
+
+        .spec-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .spec-list li {
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
+            background: #2c3e50;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(79, 195, 247, 0.2);
+        }
+
+        .spec-list li i {
+            color: #4fc3f7;
+            font-size: 1.2rem;
+        }
+
+        .spec-list strong {
+            color: #fff;
+            min-width: 180px;
+        }
+
+        .applications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .app-card {
+            background: linear-gradient(135deg, #4fc3f7 0%, #7e57c2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 5px 20px rgba(79, 195, 247, 0.3);
+        }
+
+        .app-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .app-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .app-card ul {
+            list-style: none;
+        }
+
+        .app-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .app-card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+        }
+
+        .roadmap-timeline {
+            position: relative;
+            padding-left: 40px;
+            margin-top: 2rem;
+        }
+
+        .roadmap-timeline:before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #4fc3f7;
+        }
+
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #2c3e50;
+            border-radius: 12px;
+            border: 1px solid rgba(79, 195, 247, 0.2);
+        }
+
+        .roadmap-item:before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 1.5rem;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #4fc3f7;
+            border: 3px solid #2c3e50;
+        }
+
+        .roadmap-item h3 {
+            color: #4fc3f7;
+            margin-bottom: 0.5rem;
+        }
+
+        .thank-you {
+            text-align: center;
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #4fc3f7 0%, #7e57c2 100%);
+            color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(79, 195, 247, 0.4);
+        }
+
+        .thank-you h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .thank-you p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4fc3f7 0%, #7e57c2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px rgba(79, 195, 247, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .team-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .doodle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.15;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section {
+                padding: 2rem 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas class="doodle-canvas" id="doodleCanvas"></canvas>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="logo.png" alt="TurboTalk AI Logo" style="width: 70px;height: 50px;border-radius: 12px;transform: scale(1.67);">
+                    <div>
+                        TurboTalk AI <span class="version">v1.2.6</span>
+                        <div style="font-size: 0.7rem; color: #4fc3f7; font-weight: 400;">Intelligent conversation assistant</div>
+                    </div>
+                </div>
+                <nav>
+                    <a href="#overview">Overview</a>
+                    <a href="#technical">Technical</a>
+                    <a href="#applications">Applications</a>
+                    <a href="#roadmap">Roadmap</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <div style="display: inline-block; background: rgba(79, 195, 247, 0.2); padding: 0.5rem 1.5rem; border-radius: 25px; margin-bottom: 1.5rem; border: 1px solid #4fc3f7;">
+                <i class="fas fa-trophy" style="color: #4fc3f7;"></i> Eureka Junior Finals — E-Cell IIT Bombay
+            </div>
+            <h1>Accessible High-Performance AI for India</h1>
+            <p>Advanced transformer-based language model with 785.82M parameters, engineered to deliver high performance on consumer hardware</p>
+            
+            <!-- Team Section in Hero -->
+            <div style="margin-top: 3rem;">
+                <h3 style="color: #4fc3f7; margin-bottom: 1.5rem; font-size: 1.5rem;">Team Risers</h3>
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <p style="font-weight: 600; font-size: 1.1rem;">Arindam Aggarwal</p>
+                    <p style="font-weight: 600; font-size: 1.1rem;">•</p>
+                    <p style="font-weight: 600; font-size: 1.1rem;">Shourya Sharma</p>
+                    <p style="font-weight: 600; font-size: 1.1rem;">•</p>
+                    <p style="font-weight: 600; font-size: 1.1rem;">Rushi Soni</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <div class="section-header">
+                <i class="fas fa-chart-line"></i>
+                <h2>Executive Summary</h2>
+            </div>
+            <p>TurboTalk AI v1.2.6 is an advanced transformer-based language model with 785.82M parameters, engineered to deliver high performance on consumer hardware. It uses proprietary optimization techniques that reduce VRAM usage by 62% while providing 22.7% better response quality than GPT-2 Large. Designed for accessibility, privacy, and performance for India's students, SMEs, and government sectors.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>785.82M</h3>
+                    <p>Parameters</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-memory"></i>
+                    <h3>6GB</h3>
+                    <p>VRAM Only</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>22.7%</h3>
+                    <p>Better than GPT-2 Large</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-compress"></i>
+                    <h3>62%</h3>
+                    <p>Reduced VRAM Usage</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Highlights -->
+        <section id="technical" class="section">
+            <div class="section-header">
+                <i class="fas fa-cogs"></i>
+                <h2>Technical Highlights</h2>
+            </div>
+            <ul class="spec-list">
+                <li><i class="fas fa-check-circle"></i> <strong>Parameters:</strong> 785.82M</li>
+                <li><i class="fas fa-check-circle"></i> <strong>VRAM Requirement:</strong> Only 6GB</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Performance:</strong> 22.7% superior to GPT-2 Large</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Memory Efficiency:</strong> 62% reduced VRAM use</li>
+                <li><i class="fas fa-check-circle"></i> <strong>GPU Usage:</strong> Max ~45% during operation</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Precision Level:</strong> Full FP32</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Tokenizer:</strong> GPT-2 tokenizer</li>
+            </ul>
+        </section>
+
+        <!-- Hardware Setup -->
+        <section class="section">
+            <div class="section-header">
+                <i class="fas fa-server"></i>
+                <h2>Development Hardware Setup</h2>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>CPU</h3>
+                    <p>Intel i5-13420H<br>8 cores, 12 threads</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-vr-cardboard"></i>
+                    <h3>GPU</h3>
+                    <p>NVIDIA RTX 4050<br>Laptop GPU (6GB)</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-memory"></i>
+                    <h3>RAM</h3>
+                    <p>48GB DDR4-4800</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-hdd"></i>
+                    <h3>Storage</h3>
+                    <p>Dual NVMe SSD<br>477GB + 1.8TB</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture -->
+        <section class="section">
+            <div class="section-header">
+                <i class="fas fa-project-diagram"></i>
+                <h2>Architecture & Optimization</h2>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-sitemap"></i>
+                    <h3>Custom Transformer</h3>
+                    <p>Custom transformer-based design optimized for efficiency</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Memory Management</h3>
+                    <p>Proprietary CUDA-level memory optimization</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-layer-group"></i>
+                    <h3>Gradient Accumulation</h3>
+                    <p>Optimized training loops for stability</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>High GPU Utilization</h3>
+                    <p>Pinned-memory data loading for performance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Training Pipeline -->
+        <section class="section">
+            <div class="section-header">
+                <i class="fas fa-brain"></i>
+                <h2>Training Pipeline</h2>
+            </div>
+            <ul class="spec-list">
+                <li><i class="fas fa-database"></i> <strong>Dataset Size:</strong> 70,000 high-quality synthetic conversations</li>
+                <li><i class="fas fa-coins"></i> <strong>Total Tokens:</strong> 143M+</li>
+                <li><i class="fas fa-trophy"></i> <strong>Training Goal:</strong> Quality over quantity</li>
+                <li><i class="fas fa-chart-line"></i> <strong>Final Loss:</strong> ~1.32</li>
+                <li><i class="fas fa-star"></i> <strong>Evaluation Metrics:</strong> relevance, coherence, factuality, creativity</li>
+            </ul>
+        </section>
+
+        <!-- Capabilities & Limitations -->
+        <section class="section">
+            <div class="section-header">
+                <i class="fas fa-list-check"></i>
+                <h2>Current Capabilities & Limitations</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <h3 style="color: #4fc3f7; margin-bottom: 1rem;"><i class="fas fa-check"></i> Capabilities</h3>
+                    <ul class="spec-list">
+                        <li><i class="fas fa-globe"></i> Web-based real-time interface</li>
+                        <li><i class="fas fa-memory"></i> Smooth execution under 6GB VRAM</li>
+                        <li><i class="fas fa-spider"></i> Web-scraper integration for knowledge enhancement</li>
+                        <li><i class="fas fa-bolt"></i> Stable response generation</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: #7e57c2; margin-bottom: 1rem;"><i class="fas fa-exclamation-triangle"></i> Limitations</h3>
+                    <ul class="spec-list">
+                        <li><i class="fas fa-language"></i> English-only</li>
+                        <li><i class="fas fa-question-circle"></i> Occasional hallucinations</li>
+                        <li><i class="fas fa-clock"></i> Session-based memory (no long-term storage)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Areas -->
+        <section id="applications" class="section">
+            <div class="section-header">
+                <i class="fas fa-briefcase"></i>
+                <h2>Application Areas</h2>
+            </div>
+            <div class="applications">
+                <div class="app-card">
+                    <i class="fas fa-landmark"></i>
+                    <h3>Government</h3>
+                    <ul>
+                        <li>RTI support</li>
+                        <li>Document processing</li>
+                    </ul>
+                </div>
+                <div class="app-card">
+                    <i class="fas fa-building"></i>
+                    <h3>Enterprise</h3>
+                    <ul>
+                        <li>Automated customer service</li>
+                        <li>Document analysis</li>
+                    </ul>
+                </div>
+                <div class="app-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Healthcare</h3>
+                    <ul>
+                        <li>Medical records insights</li>
+                        <li>Telemedicine support</li>
+                    </ul>
+                </div>
+                <div class="app-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Education</h3>
+                    <ul>
+                        <li>Grading</li>
+                        <li>Content creation</li>
+                        <li>Tutoring (with domain tuning)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Model -->
+        <section class="section">
+            <div class="section-header">
+                <i class="fas fa-handshake"></i>
+                <h2>Business Model & Services</h2>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Custom Fine-tuning</h3>
+                    <p>Tailored model training for specific domains</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-plug"></i>
+                    <h3>API Integration</h3>
+                    <p>Seamless integration with existing systems</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Technical Support</h3>
+                    <p>Expert consultation and assistance</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-industry"></i>
+                    <h3>Domain Solutions</h3>
+                    <p>Industry-specific AI implementations</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap -->
+        <section id="roadmap" class="section">
+            <div class="section-header">
+                <i class="fas fa-road"></i>
+                <h2>Roadmap - Next 6 Months</h2>
+            </div>
+            <div class="roadmap-timeline">
+                <div class="roadmap-item">
+                    <h3><i class="fas fa-language"></i> Multilingual Support</h3>
+                    <p>Hindi, Tamil, Bengali language expansion</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3><i class="fas fa-code"></i> REST API Expansion</h3>
+                    <p>Comprehensive API for developers</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3><i class="fas fa-mobile-alt"></i> Android Application</h3>
+                    <p>Native mobile experience</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3><i class="fas fa-cloud"></i> Cloud-Hybrid Option</h3>
+                    <p>Optional cloud deployment capability</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3><i class="fas fa-box"></i> Enterprise Tools</h3>
+                    <p>Deployment kits for large organizations</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3><i class="fas fa-code-branch"></i> SDK & Developer Platform</h3>
+                    <p>Comprehensive development toolkit</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3><i class="fas fa-users"></i> Community Ecosystem</h3>
+                    <p>Building developer and user communities</p>
+                </div>
+                <div class="roadmap-item">
+                    <h3><i class="fas fa-rocket"></i> Architecture Improvements</h3>
+                    <p>Advanced efficiency enhancements</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="section">
+            <div class="section-header">
+                <i class="fas fa-flag-checkered"></i>
+                <h2>Conclusion</h2>
+            </div>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                TurboTalk AI v1.2.6 proves that large, high-quality AI models can run efficiently on consumer hardware. It offers strong performance, privacy, and accessibility while supporting India's fast-growing AI adoption across sectors. This prototype forms a strong foundation for the future of accessible, scalable AI solutions.
+            </p>
+        </section>
+
+        <!-- Thank You -->
+        <section class="thank-you">
+            <i class="fas fa-heart" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+            <h2>Thank You</h2>
+            <p>For exploring TurboTalk AI v1.2.6</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TurboTalk AI — Team Risers</p>
+            <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">Eureka Junior Finals, E-Cell IIT Bombay</p>
+        </div>
+    </footer>
+
+    <script>
+        // Creative Hand-Drawn Doodles Animation
+        const canvas = document.getElementById('doodleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            drawDoodles();
+        });
+
+        // Draw creative tech-themed doodles
+        function drawDoodles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Set doodle style
+            ctx.strokeStyle = '#4fc3f7';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Draw scattered circuit patterns
+            drawCircuit(100, 150);
+            drawCircuit(canvas.width - 200, 300);
+            drawCircuit(300, canvas.height - 200);
+            drawCircuit(canvas.width - 150, canvas.height - 300);
+
+            // Draw brain neurons
+            drawNeuron(canvas.width - 300, 100);
+            drawNeuron(200, canvas.height - 150);
+
+            // Draw code brackets
+            drawCodeSymbol(150, canvas.height / 2);
+            drawCodeSymbol(canvas.width - 250, canvas.height / 2 + 100);
+
+            // Draw stars/sparkles
+            drawStar(canvas.width / 2 - 100, 80);
+            drawStar(canvas.width / 2 + 200, 120);
+            drawStar(500, canvas.height - 100);
+
+            // Draw geometric shapes
+            drawGeometric(canvas.width - 400, canvas.height - 150);
+            drawGeometric(250, 250);
+        }
+
+        function drawCircuit(x, y) {
+            ctx.beginPath();
+            // Horizontal lines
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + 40, y);
+            ctx.moveTo(x + 60, y);
+            ctx.lineTo(x + 100, y);
+            // Vertical lines
+            ctx.moveTo(x + 40, y - 20);
+            ctx.lineTo(x + 40, y + 20);
+            ctx.moveTo(x + 60, y - 15);
+            ctx.lineTo(x + 60, y + 15);
+            // Circles (nodes)
+            ctx.moveTo(x + 45, y);
+            ctx.arc(x + 40, y, 5, 0, Math.PI * 2);
+            ctx.moveTo(x + 65, y);
+            ctx.arc(x + 60, y, 5, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        function drawNeuron(x, y) {
+            ctx.beginPath();
+            // Center node
+            ctx.moveTo(x + 5, y);
+            ctx.arc(x, y, 5, 0, Math.PI * 2);
+            
+            // Branches
+            for (let i = 0; i < 5; i++) {
+                const angle = (Math.PI * 2 / 5) * i;
+                const length = 30 + Math.random() * 20;
+                const endX = x + Math.cos(angle) * length;
+                const endY = y + Math.sin(angle) * length;
+                
+                ctx.moveTo(x, y);
+                // Wavy line
+                const midX = x + Math.cos(angle) * (length / 2);
+                const midY = y + Math.sin(angle) * (length / 2);
+                ctx.quadraticCurveTo(midX + Math.random() * 10 - 5, midY + Math.random() * 10 - 5, endX, endY);
+                
+                // End node
+                ctx.moveTo(endX + 3, endY);
+                ctx.arc(endX, endY, 3, 0, Math.PI * 2);
+            }
+            ctx.stroke();
+        }
+
+        function drawCodeSymbol(x, y) {
+            ctx.beginPath();
+            // Left bracket <
+            ctx.moveTo(x + 20, y - 20);
+            ctx.lineTo(x, y);
+            ctx.lineTo(x + 20, y + 20);
+            // Right bracket >
+            ctx.moveTo(x + 40, y - 20);
+            ctx.lineTo(x + 60, y);
+            ctx.lineTo(x + 40, y + 20);
+            // Slash in middle
+            ctx.moveTo(x + 35, y - 15);
+            ctx.lineTo(x + 25, y + 15);
+            ctx.stroke();
+        }
+
+        function drawStar(x, y) {
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const angle = (Math.PI * 2 / 5) * i - Math.PI / 2;
+                const px = x + Math.cos(angle) * 15;
+                const py = y + Math.sin(angle) * 15;
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+                
+                const innerAngle = angle + Math.PI / 5;
+                const innerX = x + Math.cos(innerAngle) * 7;
+                const innerY = y + Math.sin(innerAngle) * 7;
+                ctx.lineTo(innerX, innerY);
+            }
+            ctx.closePath();
+            ctx.stroke();
+        }
+
+        function drawGeometric(x, y) {
+            ctx.beginPath();
+            // Hexagon
+            for (let i = 0; i < 6; i++) {
+                const angle = (Math.PI / 3) * i;
+                const px = x + Math.cos(angle) * 25;
+                const py = y + Math.sin(angle) * 25;
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            
+            // Inner triangle
+            ctx.moveTo(x, y - 15);
+            ctx.lineTo(x - 13, y + 7);
+            ctx.lineTo(x + 13, y + 7);
+            ctx.closePath();
+            ctx.stroke();
+        }
+
+        // Animate doodles with subtle movement
+        let offset = 0;
+        function animateDoodles() {
+            offset += 0.5;
+            ctx.globalAlpha = 0.15 + Math.sin(offset * 0.02) * 0.05;
+            drawDoodles();
+            requestAnimationFrame(animateDoodles);
+        }
+
+        animateDoodles();
+    </script>
+</body>
+</html>
